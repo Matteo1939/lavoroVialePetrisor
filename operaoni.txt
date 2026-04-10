@@ -1,0 +1,10 @@
+echo off
+
+cls
+set mess1=ben
+set mess2=venuto
+set messaggio=%mess1%%mess2%!
+echo %messaggio%
+pause
+echo ciao
+pause

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DripLuxury</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sidebar { display: none; position: fixed; right: 0; top: 0; width: 300px; height: 100vh; background: white; padding: 20px; box-shadow: -2px 0 5px rgba(0,0,0,0.2); }
+        .products-container, .creators { display: none; }
+    </style>
+</head>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DripLuxury</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     <style>
+        .sidebar { display: none; position: fixed; right: 0; top: 0; width: 350px; height: 100vh; background: white; padding: 20px; box-shadow: -2px 0 5px rgba(0,0,0,0.2); }
+        .products-container { display: none; }
+        .card { width: 100%; height: 500px; cursor: pointer; }
+        .card img { height: 350px; object-fit: cover; }
+        .card-body { font-size: 1.5em; font-weight: bold; text-align: center; }
+		.clickable {width: 100%;height: auto;transition: transform 0.3s ease-in-out;}
+        .clickable:hover {transform: scale(1.2);}
+		.body {background-color: black;color: white;}
+        .navbar {background-color: gray !important;}
+		.feedback {margin-top: 20px;padding: 20px;background: linear-gradient(135deg, #545454, #9e9e9e);border-radius: 12px;box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);text-align: center;position: relative;}
+        .h3{color: white;font-size: 1.5em;margin-bottom: 10px;}
+        .feedback-text {color: white;font-size: 1.2em;margin-bottom: 15px;}
+        .textarea {width: 90%;padding: 12px;border: none;border-radius: 8px;resize: none;font-size: 1em;outline: none;background: #ececec;box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);}
+
+
+    </style>
+	
+</head>
+<body class="container text-center">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-light" href="#">Drip Luxury</a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+		
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item mx-2">
+                    <button class="btn btn-outline-light px-4 rounded-pill" onclick="goHome()">Home</button>
+                </li>
+                <li class="nav-item mx-2">
+                    <button class="btn btn-light px-4 rounded-pill" onclick="showProducts()">Vestiti Top</button>
+                </li>
+                <li class="nav-item mx-2">
+                    <button class="btn btn-warning px-4 rounded-pill" onclick="showCreators()">Creatori</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <div class="presentation mt-5">
+    
+	<div id="home">
+		<h1 class="mb-3"><b>Drip Luxury</b></h1>
+		<h3 class="mb-3"><i>Per essere sempre al top Drip Luxury è lo stop</i></h3>
+		<canvas id="wheelCanvas" width="300" height="300"></canvas>
+		<p id="result">Clicca sulla ruota per girarla!</p>
+	</div>
+		
+    </div>
+	</div>
+	    <div class="wheel-container">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel"></div>
+    </div>
+    
+
+    <div class="products-container mt-4">
+        <h2>Prodotti</h2>
+        <div class="container">
+            <div class="row">
+                <script>
+                    const prodotti = [
+                        { titolo: "Cintura LV", img: "202408260004421724601882432PPUgY.jpg", descrizione: "Prezzo: 35 euro" },
+                        { titolo: "Cintura Burberry ", img: "cinture-burberry-antracite-pelle-41268524-3_2.jpg", descrizione: "Prezzo: 35 euro" },
+                        { titolo: "Cintura Hermes", img: "cinture-hermes-blu-pelle-44740318-3_2.jpg", descrizione: "Prezzo: 35 euro" },
+                        { titolo: "Cintura Gucci", img: "IMG_1459.jpg", descrizione: "Prezzo: 35 euro" },
+                        { titolo: "Jeans Amiri", img: "images.jpg", descrizione: "Prezzo: 85 euro" },
+                        { titolo: "Jeans Gallery Dept", img: "images (2).jpg", descrizione: "Prezzo: 85 euro" },
+                        { titolo: "Jeans Gallery Dept", img: "images (3).jpg", descrizione: "Prezzo: 85 euro" },
+                        { titolo: "Jeans Amiri", img: "images (1).jpg", descrizione: "Prezzo: 85 euro" },
+                        { titolo: "Pantaloni Gallery Dept", img: "images (4).jpg", descrizione: "Prezzo: 55 euro" },
+                        { titolo: "Felpa Gallery Dept", img: "images (5).jpg", descrizione: "Prezzo: 45 euro" },
+                        { titolo: "Maglia da Calcio", img: "1a69bdbd-bca0-4941-b84b-c8272fcc5ee2.jpg", descrizione: "Prezzo: 20 euro" },
+                        { titolo: "Maglia da Calcio", img: "images (6).jpg", descrizione: "Prezzo: 20 euro" },
+						{ titolo: "Maglia da Calcio", img: "images (7).jpg", descrizione: "Prezzo: 20 euro" },
+                        { titolo: "Maglia da Calcio", img: "5197fbfe-4496-4943-b052-036afb829158.jpg", descrizione: "Prezzo: 20 euro" },
+                        { titolo: "Maglia da Calcio", img: "il_fullxfull.6485502265_q9xa.jpg", descrizione: "Prezzo: 20 euro" },
+                        { titolo: "Dior", img: "s-l1200.jpg", descrizione: "Prezzo: 120 euro" },
+                        { titolo: "Asics", img: "s-l1200 (1).jpg", descrizione: "Prezzo: 100 euro" },
+                        { titolo: "Jordan 4", img: "s-l1200 (2).jpg", descrizione: "Prezzo: 170 euro" },
+                        { titolo: "Dior", img: "scarpe-da-ginnastica-dior-b23-bianco-pelle-41961792-3_2.jpg", descrizione: "Prezzo: 100 euro" },
+                        { titolo: "TN", img: "scarpa-air-max-plus-dT9k7p.png", descrizione: "Prezzo: 90 euro" },
+                        { titolo: "TN", img: "a5f4d0ce-eba8-4921-ab83-0533abb5ac5a.jpeg", descrizione: "Prezzo: 90 euro" },
+                        { titolo: "Jordan 4", img: "images (8).jpg", descrizione: "Prezzo: 170 euro" },
+                        { titolo: "Jordan 4", img: "images (9).jpg", descrizione: "Prezzo: 170 euro" },
+                        { titolo: "Tuta TN", img: "images (10).jpg", descrizione: "Prezzo: 70 euro" },
+						{ titolo: "Tuta Sportiva", img: "71tngR3wMuL._AC_UY350_.jpg", descrizione: "Prezzo: 70 euro" },
+                        { titolo: "Tuta TN", img: "anyone-has-a-link-to-old-school-nike-tn-tracksuit-v0-idnx0xtct6ha1.jpg", descrizione: "Prezzo: 70 euro" },
+                        { titolo: "Tuta da Calcio", img: "Tuta.jpg", descrizione: "Prezzo: 50 euro" },
+                        { titolo: "Tuta da Calcio", img: "images (11).jpg", descrizione: "Prezzo: 50 euro" },
+                        { titolo: "Tuta Nocta", img: "Nike-x-NOCTA-Tech-Fleece-Hoodie-Joggers-Set-Black.jpg", descrizione: "Prezzo: 80 euro" },
+                        { titolo: "Tuta Adidas", img: "adidas-tuta-bambino.jpg", descrizione: "Prezzo: 60 euro" },
+                        { titolo: "Tuta Palm Angels", img: "images (12).jpg", descrizione: "Prezzo: 70 euro" },
+                        { titolo: "Tuta Trapstar", img: "Central_Cee_x_TrapStar_Tracksuit.png", descrizione: "Prezzo: 90 euro" },
+                        { titolo: "Dior Sauvage", img: "dior-sauvage-eau-de-toilette-100-ml-uomo-.jpg", descrizione: "Prezzo: 30 euro" },
+                        { titolo: "Profumo Burberry", img: "parfum-ricarica-200-ml.jpg", descrizione: "Prezzo: 30 euro" },
+                        { titolo: "Paco rabanne", img: "images (13).jpg", descrizione: "Prezzo: 30 euro" },
+                        { titolo: "Versace", img: "images (14).jpg", descrizione: "Prezzo: 30 euro" }
+                    ];
+
+                    let rowOpen = false;
+
+                    prodotti.forEach((prodotto, index) => {
+                        if (index % 3 === 0) {
+                            if (rowOpen) document.write('</div>'); // Chiudi la riga precedente se aperta
+                            document.write('<div class="row g-4">'); // Apri nuova riga
+                            rowOpen = true;
+                        }
+
+                        document.write(`
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card" onclick="showSidebar('${prodotto.titolo}', '${prodotto.img}', '${prodotto.descrizione}')">
+                                    <img src="${prodotto.img}" class="card-img-top" alt="${prodotto.titolo}">
+                                    <div class="card-body">
+                                        <p class="card-title">${prodotto.titolo}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    });
+
+                    if (rowOpen) document.write('</div>'); // Chiudi ultima riga aperta
+                </script>
+            </div>
+        </div>
+    </div>
+	
+
+    <div class="sidebar" id="sidebar">
+        <button class="btn btn-close" onclick="hideSidebar()"></button>
+        <h2 id="sidebar-title"></h2>
+        <img id="sidebar-img" class="img-fluid" alt="">
+        <p id="sidebar-desc"></p>
+    </div>
+
+
+    <div class="sidebar" id="sidebar">
+        <button class="btn btn-close" onclick="hideSidebar()"></button>
+        <h2 id="sidebar-title"></h2>
+        <img id="sidebar-img" class="img-fluid" alt="">
+        <p id="sidebar-desc"></p>
+    </div>
+
+
+    <!-- Sezione Creatori -->
+    <div class="creators mt-4">
+    <h2>Creatori</h2>
+    <p>Petrisor Matteo e Lorenzo Viale</p>
+    <div class="our-story">
+        <h3>📖 La nostra storia</h3>
+        <p><i>
+            Tutto è iniziato con un semplice meme su TikTok. Una battuta, qualche risata e 
+            l’idea folle di trasformarlo in qualcosa di reale. Da quel momento, il progetto ha 
+            preso vita, e oggi siamo qui, con un sito che porta avanti quello spirito di 
+            creatività e ironia che ci ha fatto partire. </i>
+        </p>
+    </div>
+    <!-- Sezione feedback stilizzata -->
+    <div class="feedback">
+        <h3>💬 Lascia un feedback</h3>
+        <p class="feedback-text"><i>Ci interessa la tua opinione! Dicci cosa pensi e aiutaci a migliorare. </i>✨</p>
+        <textarea id="feedbackText" placeholder="Scrivi qui il tuo feedback..." rows="4"></textarea>
+        <button onclick="clearFeedback()"> Invia</button>
+        
+    </div>
+</div>
+
+    <script>
+    function hideAllSections() {
+    document.querySelectorAll('.products-container, .creators, .scarpe-container, .cinture-container, .tute-container, .giacche-container, .estivi-container, .accessories-container').forEach(el => {
+        el.style.display = 'none';
+    });
+}
+
+function showProducts() {
+    hideAllSections();
+    document.querySelector('.presentation').style.display = 'none';
+    document.querySelector('.products-container').style.display = 'block';
+}
+
+function showCreators() {
+    hideAllSections();
+    document.querySelector('.presentation').style.display = 'none';
+    document.querySelector('.creators').style.display = 'block';
+}
+
+function hideCreators() {
+    document.querySelector('.creators').style.display = 'none';
+    document.querySelector('.presentation').style.display = 'block';
+}
+
+function showSidebar(title, img, desc) {
+    document.getElementById('sidebar-title').innerText = title;
+    document.getElementById('sidebar-img').src = img;
+    document.getElementById('sidebar-img').alt = title;
+    document.getElementById('sidebar-desc').innerText = desc;
+    document.getElementById('sidebar').style.display = 'block';
+}
+
+function hideSidebar() {
+    document.getElementById('sidebar').style.display = 'none';
+}
+
+function goHome() {
+    hideAllSections();
+
+    // Verifica se la sezione esiste già per evitare duplicati
+    let existingHomeSection = document.getElementById("homeSection");
+    if (!existingHomeSection) {
+        let homeSection = document.createElement("div");
+        homeSection.className = "presentation mt-5";
+        homeSection.id = "homeSection"; // Assegno un ID per riferimento futuro
+        homeSection.innerHTML = `
+            <div id="home">
+                <h1 class="mb-3"><b>Drip Luxury</b></h1>
+                <h3 class="mb-3"><i>Per essere sempre al top Drip Luxury è lo stop</i></h3>
+                
+            </div>
+        `;
+
+        document.body.appendChild(homeSection);
+    } else {
+        existingHomeSection.style.display = "block"; // Mostra la sezione se già esiste
+    }
+
+    // Rimuove la sezione una volta che l'utente esce dalla pagina
+    window.addEventListener("beforeunload", function () {
+        let homeElement = document.getElementById("homeSection");
+        if (homeElement) {
+            homeElement.remove();
+        }
+    });
+}
+
+
+
+
+function clearFeedback() {
+        document.getElementById('feedbackText').value = '';
+}
+const canvas = document.getElementById("wheelCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const sections = ["10% di sconto", "Spedizione gratuita", "5€ di sconto", "20% di sconto", "Prodotto omaggio", "Nessuna vincita"];
+        const colors = ["#FF5733", "#FFD700", "#4CAF50", "#2196F3", "#FF9800", "#E91E63"];
+        let angle = 0;
+        let spinning = false;
+
+        function drawWheel() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2;
+
+            for (let i = 0; i < sections.length; i++) {
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, (i * 2 * Math.PI) / sections.length, ((i + 1) * 2 * Math.PI) / sections.length);
+                ctx.fillStyle = colors[i];
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = "#000";
+                ctx.font = "16px Arial";
+                ctx.textAlign = "center";
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate((i * 2 * Math.PI) / sections.length + Math.PI / sections.length);
+                ctx.fillText(sections[i], radius * 0.65, 10);
+                ctx.restore();
+            }
+        }
+
+        function showPopup(result) {
+    let popup = document.createElement("div");
+    popup.innerHTML = `<div class="popup-temu">
+        <p>${result}</p>
+    </div>`;
+
+    popup.style.position = "fixed";
+    popup.style.top = "50%";
+    popup.style.left = "50%";
+    popup.style.transform = "translate(-50%, -50%)";
+    popup.style.background = "#444"; // Grigio scuro
+    popup.style.color = "#fff"; // Testo bianco
+    popup.style.padding = "20px";
+    popup.style.boxShadow = "0px 4px 10px rgba(0,0,0,0.3)";
+    popup.style.borderRadius = "10px";
+    popup.style.cursor = "pointer";
+
+    popup.addEventListener("click", function () {
+        popup.remove();
+    });
+
+    document.body.appendChild(popup);
+}
+
+
+function spinWheel() {
+    if (spinning) return;
+    spinning = true;
+
+    let randomRotation = Math.random() * 360 + 720;
+    let spinTime = 3000;
+    let start = Date.now();
+
+    function animateSpin() {
+        let elapsed = Date.now() - start;
+        if (elapsed < spinTime) {
+            angle = (elapsed / spinTime) * randomRotation;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((angle * Math.PI) / 180);
+            ctx.translate(-canvas.width / 2, -canvas.height / 2);
+            drawWheel();
+            ctx.restore();
+            requestAnimationFrame(animateSpin);
+        } else {
+            spinning = false;
+            let finalAngle = (randomRotation % 360) / (360 / sections.length);
+            let result = `Hai vinto: ${sections[Math.floor(finalAngle)]}!`;
+            showPopup(result);
+        }
+    }
+
+    animateSpin();
+}
+
+
+        canvas.addEventListener("click", spinWheel);
+        drawWheel();
+
+function hideWheel() {
+    document.querySelector(".wheel-container").style.display = "none";
+}
+
+function showWheel() {
+    document.querySelector(".wheel-container").style.display = "block";
+}
+
+	
+
+</script>
+</body>
+</html>
+
+
+
+
